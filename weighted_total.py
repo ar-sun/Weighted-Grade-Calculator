@@ -1,16 +1,29 @@
-def ask_for_aves() -> dict[str, float]:
-    assignment = float(input("Please enter your assignment average: "))
-    midterm = float(input("Please enter your midterm average: "))
-    final = float(input("Please enter your final exam score: "))
-    activities = float(input("Please enter your activities score: "))
-    attendance = float(input("Please enter your attendance score: "))
+def find_ave_for_section() -> float:
+    """
+    Returns the average of n number of tests after taking in
+        how many tests there are (n) and what each test score was
+    """
+    tests = int(input("How many assessments are in this section: "))
 
-    grades_ave = {"assignments":assignment,
-                    "midterms":midterm,
-                    "final":final,
-                    "activities":activities,
-                    "attendance":attendance}
-    return grades_ave
+    sum = 0
+    for i in range(tests):
+        score = float(input(f"How much did you score on test {i+1}: "))
+        sum += score
+
+    average = sum/tests
+    return average
+
+def ask_for_aves() -> dict[str, float]:
+    sections = int(input("How many grade sections does your class have: "))
+
+    grades_ave = {}
+
+    for i in range(sections):
+        title = input("What is the name of your section: ")
+        average = find_ave_for_section()
+        grades_ave[title] = average
+
+    return(grades_ave)
 
 def percentage_cleaner(percent: str) -> float:
     """
@@ -22,27 +35,26 @@ def percentage_cleaner(percent: str) -> float:
 
     return percent
 
-def ask_for_weight() -> dict[str, float]:
+def ask_for_weight(grades_ave: dict[str, float]) -> dict[str, float]:
+    """
+    Takes the grades_ave dictionary and asks for weights for each section (key)
+    """
+
     print("An example of a percentage input: '30%'")
-    assignment = percentage_cleaner(input("Please enter your assignment weight percentage: "))
-    midterm = percentage_cleaner(input("Please enter your midterm weight percentage: "))
-    final = percentage_cleaner(input("Please enter your final exam weight percentage: "))
-    activities = percentage_cleaner(input("Please enter your activities weight percentage: "))
-    attendance = percentage_cleaner(input("Please enter your attendance weight percentage: "))
 
-    grades_weight = {"assignments":assignment,
-                        "midterms":midterm,
-                        "final":final,
-                        "activities":activities,
-                        "attendance":attendance}
+    sections = grades_ave.keys()
 
-    return grades_weight
+    grades_weight = {}
+    for title in sections:
+        weight = percentage_cleaner(input(f"What is the weight percentage of the {title} section? "))
+        grades_weight[title] = weight
+
+    return(grades_weight)
 
 def final_grade() -> float:
     grades_ave = ask_for_aves()
-    grades_weight = ask_for_weight()
-
-    sections = ["assignments", "midterms", "final", "activities", "attendance"]
+    grades_weight = ask_for_weight(grades_ave)
+    sections = grades_ave.keys()
 
     grade = 0
 
