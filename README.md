@@ -17,7 +17,13 @@ This calculator takes in the averages for each section as well as the weight of 
 4. Follow the on-screen prompts to enter your section averages and weight percentages (e.g., '30%').
 
 ## Future Plans
-- [ ] Calculate averages of each section based on number of inputs (ex input # of midterms and each score, then output midterm average)
+### Short-Term Improvements
+- [ ] Add input validation to check that the grade weights add up to 100% (or work with normalized weighted grading)
+- [ ] Prevent duplicate section names from existing and overwriting earlier entries
+
+### Future Features
+- [x] Calculate averages of each section based on number of inputs (ex input # of midterms and each score, then output midterm average)
 - [ ] Include dropped score options for things with more than one assignment (ex dropping the lowest midterm score and excluding it in the average)
 - [ ] Reading off of google sheets data (.json)
+
 
