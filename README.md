@@ -18,7 +18,7 @@ This calculator takes in the averages for each section as well as the weight of 
 
 ## Future Plans
 ### Short-Term Improvements
-- [ ] Add input validation to check that the grade weights add up to 100% (or work with normalized weighted grading)
+- [x] Add input validation to adjust grade weights to 100% if it doesn't academically add up to that (ex input of only 20% and 30%)
 - [ ] Prevent duplicate section names from existing and overwriting earlier entries
 
 ### Future Features
