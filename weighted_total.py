@@ -35,6 +35,17 @@ def percentage_cleaner(percent: str) -> float:
 
     return percent
 
+def adjust_weight(pre_weight: dict[str, float]) -> dict[str, float]:
+    total = 0.0
+    adjusted_weight = {}
+    for section in pre_weight:
+        total += pre_weight[section]
+
+    for section in pre_weight:
+        adjusted_weight[section] = pre_weight[section]/total
+
+    return adjusted_weight
+
 def ask_for_weight(grades_ave: dict[str, float]) -> dict[str, float]:
     """
     Takes the grades_ave dictionary and asks for weights for each section (key)
@@ -49,7 +60,7 @@ def ask_for_weight(grades_ave: dict[str, float]) -> dict[str, float]:
         weight = percentage_cleaner(input(f"What is the weight percentage of the {title} section? "))
         grades_weight[title] = weight
 
-    return(grades_weight)
+    return adjust_weight(grades_weight)
 
 def final_grade() -> float:
     grades_ave = ask_for_aves()
