@@ -20,10 +20,12 @@ def ask_for_aves() -> dict[str, float]:
 
     for i in range(sections):
         title = input("What is the name of your section: ")
+        while title in grades_ave.keys():
+            title = input("You've already inputted this name. Please enter a different name: ")
         average = find_ave_for_section()
         grades_ave[title] = average
 
-    return(grades_ave)
+    return grades_ave
 
 def percentage_cleaner(percent: str) -> float:
     """
