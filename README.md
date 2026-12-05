@@ -19,7 +19,7 @@ This calculator takes in the averages for each section as well as the weight of 
 ## Future Plans
 ### Short-Term Improvements
 - [x] Add input validation to adjust grade weights to 100% if it doesn't academically add up to that (ex input of only 20% and 30%)
-- [ ] Prevent duplicate section names from existing and overwriting earlier entries
+- [x] Prevent duplicate section names from existing and overwriting earlier entries
 
 ### Future Features
 - [x] Calculate averages of each section based on number of inputs (ex input # of midterms and each score, then output midterm average)
