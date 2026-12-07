@@ -20,10 +20,13 @@ This calculator takes in the averages for each section as well as the weight of 
 ### Short-Term Improvements
 - [x] Add input validation to adjust grade weights to 100% if it doesn't academically add up to that (ex input of only 20% and 30%)
 - [x] Prevent duplicate section names from existing and overwriting earlier entries
+- [ ] Verifying grade inputs for assignments between 0-100 to prevent errors
+- [ ] Letting grade weight inputs be flexible as percentages or decimal inputs (ex 30% or .30 as both valid inputs)
 
 ### Future Features
 - [x] Calculate averages of each section based on number of inputs (ex input # of midterms and each score, then output midterm average)
 - [ ] Include dropped score options for things with more than one assignment (ex dropping the lowest midterm score and excluding it in the average)
 - [ ] Reading off of google sheets data (.json)
-
+- [ ] Adding a "What-If" calculator that gives a proposed grade for the remaining sections and assignments based on a target grade
+- [ ] Building a pytest file for edge cases
 
