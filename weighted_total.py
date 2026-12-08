@@ -8,6 +8,8 @@ def find_ave_for_section() -> float:
     sum = 0
     for i in range(tests):
         score = float(input(f"How much did you score on test {i+1}: "))
+        while score < 0 or score > 100:
+            score = float(input("This score exceeds the 0-100 limit. Please enter a valid score: "))
         sum += score
 
     average = sum/tests
