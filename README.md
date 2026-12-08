@@ -20,7 +20,7 @@ This calculator takes in the averages for each section as well as the weight of 
 ### Short-Term Improvements
 - [x] Add input validation to adjust grade weights to 100% if it doesn't academically add up to that (ex input of only 20% and 30%)
 - [x] Prevent duplicate section names from existing and overwriting earlier entries
-- [ ] Verifying grade inputs for assignments between 0-100 to prevent errors
+- [x] Verifying grade inputs for assignments between 0-100 to prevent errors
 - [ ] Letting grade weight inputs be flexible as percentages or decimal inputs (ex 30% or .30 as both valid inputs)
 
 ### Future Features
