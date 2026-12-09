@@ -33,9 +33,14 @@ def percentage_cleaner(percent: str) -> float:
     """
     Takes a percentage (ex '30%') and returns the decimal for weighing later
     Written for the ask_for_weight() function
+
+    If number is over 1 (like 2%) then it returns .02
+        else if number is under 1 then it returns it in decimal form
     """
-    percent = percent.replace('%', '')
-    percent = float(percent)/100
+    percent = float(percent.replace('%', ''))
+
+    if percent >= 1:
+        percent = percent/100
 
     return percent
 
@@ -55,13 +60,17 @@ def ask_for_weight(grades_ave: dict[str, float]) -> dict[str, float]:
     Takes the grades_ave dictionary and asks for weights for each section (key)
     """
 
-    print("An example of a percentage input: '30%'")
+    print("An example of a percentage input: '30%' or '.3'")
 
     sections = grades_ave.keys()
 
     grades_weight = {}
     for title in sections:
         weight = percentage_cleaner(input(f"What is the weight percentage of the {title} section? "))
+        while weight < 0:
+            # this only checks if weight < 0, but takes both decimal and percentage
+            weight = percentage_cleaner(input(f"You entered a negative value. Please enter a positive weight percentage for the {title} section: "))
+
         grades_weight[title] = weight
 
     return adjust_weight(grades_weight)
