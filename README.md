@@ -21,7 +21,9 @@ This calculator takes in the averages for each section as well as the weight of 
 - [x] Add input validation to adjust grade weights to 100% if it doesn't academically add up to that (ex input of only 20% and 30%)
 - [x] Prevent duplicate section names from existing and overwriting earlier entries
 - [x] Verifying grade inputs for assignments between 0-100 to prevent errors
-- [ ] Letting grade weight inputs be flexible as percentages or decimal inputs (ex 30% or .30 as both valid inputs)
+- [x] Letting grade weight inputs be flexible as percentages or decimal inputs (ex 30% or .30 as both valid inputs)
+- [ ] Make sure that grade weight inputs are consistent with one another (all percentage or all decimals)
+- [ ] Add fractions as an option for grade weight inputs and/or assessments to account for grading that's not out of 100 pts
 
 ### Future Features
 - [x] Calculate averages of each section based on number of inputs (ex input # of midterms and each score, then output midterm average)
