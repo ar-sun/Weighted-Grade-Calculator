@@ -1,11 +1,11 @@
 # Weighted Grade Calculator
-Weighted grade calculator written in Python, meant to use Google Sheets data in the future instead of user input.
-This calculator takes in the averages for each section as well as the weight of each section to give a final grade.
+A command-line weighted grade calculator written in Python with built-in input validation, weight normalization, and multi-assignment section averaging (designed for future Google Sheets data integration).
 
 ## Features
-* Takes in averages for each section of grading (assignments, finals, etc)
-* Takes in weight (in percentage) of each section of grading and parses the format to convert percentage to decimal equivalent
-* Calculates and outputs the final grade based on the averages of each section and their section weight
+* **Multi-Assignment Section Averaging:** Calculates section averages from multiple individual assessment scores (e.g., multiple midterms or homework sets).
+* **Flexible Weight & Grade Parsing:** Accepts weights in either percentage (30%) or decimal (0.30) formats and enforces valid 0–100 grade bounds.
+* **Automatic Weight Normalization:** Detects when entered category weights do not sum to 100% (e.g., mid-quarter progress checks with 20% and 30% completed) and normalizes the final grade accordingly.
+* **Duplicate Entry Protection:** Prevents duplicate category names from silently overwriting previously entered sections.
 
 ## How to Run
 1. Make sure you have **Python 3** installed on your computer (no external libraries required).
@@ -18,15 +18,10 @@ This calculator takes in the averages for each section as well as the weight of 
 
 ## Future Plans
 ### Short-Term Improvements
-- [x] Add input validation to adjust grade weights to 100% if it doesn't academically add up to that (ex input of only 20% and 30%)
-- [x] Prevent duplicate section names from existing and overwriting earlier entries
-- [x] Verifying grade inputs for assignments between 0-100 to prevent errors
-- [x] Letting grade weight inputs be flexible as percentages or decimal inputs (ex 30% or .30 as both valid inputs)
 - [ ] Make sure that grade weight inputs are consistent with one another (all percentage or all decimals)
-- [ ] Add fractions as an option for grade weight inputs and/or assessments to account for grading that's not out of 100 pts
+- [ ] Add fractions as an option for grade weight inputs and/or assessments to account for grading that's not out of 100 pts (ex an assessment that's graded 18/20)
 
 ### Future Features
-- [x] Calculate averages of each section based on number of inputs (ex input # of midterms and each score, then output midterm average)
 - [ ] Include dropped score options for things with more than one assignment (ex dropping the lowest midterm score and excluding it in the average)
 - [ ] Reading off of google sheets data (.json)
 - [ ] Adding a "What-If" calculator that gives a proposed grade for the remaining sections and assignments based on a target grade
