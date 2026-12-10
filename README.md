@@ -19,6 +19,7 @@ A command-line weighted grade calculator written in Python with built-in input v
 ## Future Plans
 ### Short-Term Improvements
 - [ ] Make sure that grade weight inputs are consistent with one another (all percentage or all decimals)
+- [ ] Define edge-case of 1% on grade weight input in the percentage_cleaner() function
 - [ ] Add fractions as an option for grade weight inputs and/or assessments to account for grading that's not out of 100 pts (ex an assessment that's graded 18/20)
 
 ### Future Features
